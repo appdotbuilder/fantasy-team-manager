@@ -1,12 +1,22 @@
+import { db } from '../db';
+import { teamsTable } from '../db/schema';
 import { type CreateTeamInput, type Team } from '../schema';
 
-export async function createTeam(input: CreateTeamInput): Promise<Team> {
-    // This is a placeholder declaration! Real code should be implemented here.
-    // The goal of this handler is creating a new fantasy team and persisting it in the database.
-    return Promise.resolve({
-        id: 0, // Placeholder ID
+export const createTeam = async (input: CreateTeamInput): Promise<Team> => {
+  try {
+    // Insert team record
+    const result = await db.insert(teamsTable)
+      .values({
         name: input.name,
-        league: input.league,
-        created_at: new Date() // Placeholder date
-    } as Team);
-}
+        league: input.league
+      })
+      .returning()
+      .execute();
+
+    const team = result[0];
+    return team;
+  } catch (error) {
+    console.error('Team creation failed:', error);
+    throw error;
+  }
+};

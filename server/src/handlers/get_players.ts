@@ -1,7 +1,16 @@
+import { db } from '../db';
+import { playersTable } from '../db/schema';
 import { type Player } from '../schema';
 
-export async function getPlayers(): Promise<Player[]> {
-    // This is a placeholder declaration! Real code should be implemented here.
-    // The goal of this handler is fetching all players from the database.
-    return Promise.resolve([]);
-}
+export const getPlayers = async (): Promise<Player[]> => {
+  try {
+    const results = await db.select()
+      .from(playersTable)
+      .execute();
+
+    return results;
+  } catch (error) {
+    console.error('Failed to fetch players:', error);
+    throw error;
+  }
+};
